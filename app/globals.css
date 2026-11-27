@@ -5,6 +5,9 @@
 :root {
   --font-inter: "Inter", sans-serif;
   --font-old-london: "Old London";
+  /* 飘逸行书：Zhi Mang Xing 由 next/font 注入，后接系统华文行楷兜底 */
+  --font-xing: "Zhi Mang Xing", "STXingkai", "华文行楷", "STKaiti", "KaiTi", cursive;
+  --font-elegant: var(--font-xing);
 }
 
 @layer utilities {
@@ -196,6 +199,31 @@ body.sounds-muted a {
 /* Font family */
 .font-old-london {
   font-family: var(--font-old-london);
+}
+
+/* 飘逸行书工具类（按需使用） */
+.font-xing {
+  font-family: var(--font-xing);
+}
+
+/* 非首页（关于 / 联系 / 展示 / 系列详情）中文用飘逸行书。
+   首页与 Get Started 彩蛋（Portal 挂到 body）不在此容器内，字体保持原样不受影响 */
+.flowy-page,
+.flowy-page h1,
+.flowy-page h2,
+.flowy-page h3,
+.flowy-page h4,
+.flowy-page h5,
+.flowy-page h6,
+.flowy-page p,
+.flowy-page span,
+.flowy-page a,
+.flowy-page button,
+.flowy-page li,
+.flowy-page label,
+.flowy-page input,
+.flowy-page textarea {
+  font-family: var(--font-xing), "STXingkai", "华文行楷", cursive;
 }
 
 /* Dynamic frame layout */

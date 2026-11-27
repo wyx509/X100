@@ -10,8 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)"],
+        sans: ["var(--font-inter)", "sans-serif"],
         oldLondon: ["var(--font-old-london)"],
+        xing: ["var(--font-xing)", "STXingkai", "华文行楷", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -7,7 +7,7 @@ import { motion, HTMLMotionProps, MotionValue, useScroll, useTransform } from "f
 import { cn } from "@/lib/utils"
 
 const bentoGridVariants = cva(
-  "relative grid gap-4 [&>*:first-child]:origin-top-right [&>*:nth-child(3)]:origin-bottom-right [&>*:nth-child(4)]:origin-top-right",
+  "relative grid gap-1.5 [&>*:first-child]:origin-top-right [&>*:nth-child(3)]:origin-bottom-right [&>*:nth-child(4)]:origin-top-right",
   {
     variants: {
       variant: {

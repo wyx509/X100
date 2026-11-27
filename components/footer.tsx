@@ -113,21 +113,21 @@ export default function Footer() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h3 className="section-title text-2xl mb-4">Quick Links</h3>
+          <h3 className="section-title text-2xl mb-4">快速链接</h3>
           <ul className="space-y-2">
             <li>
               <Link href="/showcase" className="text-muted-foreground hover:text-primary transition-colors">
-                Showcase
+                作品展示
               </Link>
             </li>
             <li>
               <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">
-                About
+                关于我
               </Link>
             </li>
             <li>
               <Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">
-                Contact
+                联系我
               </Link>
             </li>
           </ul>
@@ -139,13 +139,13 @@ export default function Footer() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h3 className="section-title text-2xl mb-4">Contact</h3>
+          <h3 className="section-title text-2xl mb-4">联系我们</h3>
           <ul className="space-y-2 text-muted-foreground">
-            <h4 className="text-primary">Email</h4>
+            <h4 className="text-primary">邮箱</h4>
             <a href="mailto:contact@x100.com"><li>contact@x100.com</li></a> 
-            {/* <li>Phone: +1 (555) 123-4567</li> */}
-            <h4 className="text-primary">Location</h4>
-            <li>39.1569° S, 175.6321° E</li>
+            {/* <li>电话：+1 (555) 123-4567</li> */}
+            <h4 className="text-primary">位置</h4>
+            <li>南纬 39.1569°，东经 175.6321°</li>
           </ul>
         </motion.div>
       </div>
@@ -159,7 +159,7 @@ export default function Footer() {
           viewport={{ once: true }}
         >
           © {new Date().getFullYear()} <Link href="https://travislord.xyz" target="_blank"
-                rel="noopener noreferrer" className="hover:text-primary transition-colors">TL</Link>. All rights reserved. 🕸️
+                rel="noopener noreferrer" className="hover:text-primary transition-colors">TL</Link>. 版权所有。 🕸️
         </motion.p>
       </div>
     </motion.footer>

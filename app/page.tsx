@@ -12,7 +12,7 @@ import { LayoutGridDemo } from "@/components/layout-image-grid"
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-[#e8f5e9]">
       {/* Spacer for header */}
       <div className="header-height"></div>
 
@@ -51,7 +51,7 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <Image
-              src="/Morocco/morocco-9.webp?height=1000&width=800"
+              src="/Morocco/morocco-9.jpg?height=1000&width=800"
               alt="Photographer at work"
               fill
               className="object-cover"

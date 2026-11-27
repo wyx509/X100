@@ -5,7 +5,7 @@ import { useState, useCallback, useEffect, useRef } from "react"
 import Image from "next/image"
 import PhotoAlbum from "react-photo-album"
 import "react-photo-album/masonry.css"
-import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react"
+import { X, ChevronLeft, ChevronRight, Camera, Star } from "lucide-react"
 import type { Photo } from "@/lib/types"
 import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
@@ -59,6 +59,12 @@ const NextJsImageComponent = ({
         style={{ objectFit: "cover" }}
         quality={85}
       />
+      {photo.featured && (
+        <div className="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm pointer-events-none">
+          <Star size={11} className="fill-yellow-400 text-yellow-400" />
+          精选
+        </div>
+      )}
     </div>
   );
 };
@@ -70,14 +76,14 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
   const lightboxRef = useRef<HTMLDivElement>(null)
   const thumbnailsRef = useRef<HTMLDivElement>(null)
 
-  // Filter out invalid photos
+  // Filter out invalid photos, then show featured photos first (stable sort keeps original order within groups)
   const validPhotos = photos.filter(photo => {
     if (!photo.src || !photo.width || !photo.height) {
       console.warn('Invalid photo:', photo)
       return false
     }
     return true
-  })
+  }).sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false))
 
   // Handle image error
   const handlePhotoError = useCallback(() => {

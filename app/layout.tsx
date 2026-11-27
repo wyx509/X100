@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter, Zhi_Mang_Xing } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import Header from "@/components/header"
@@ -10,6 +10,14 @@ import SafariThemeColor from "@/components/safari-theme-color"
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+})
+
+// 飘逸行书：用于中文标题与强调文字，系统华文行楷兜底
+const zhiMangXing = Zhi_Mang_Xing({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-xing",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
@@ -24,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="zh-CN" className={`${inter.variable} ${zhiMangXing.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SafariThemeColor />

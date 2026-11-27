@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react"
 import { getFeaturedCollections } from "@/lib/collections"
 import { motion } from "framer-motion"
 import { useShutterSound } from "./sound-effects"
+import { FloralFrame } from "@/components/floral-frame"
 
 export default function FeaturedCollections() {
   const collections = getFeaturedCollections()
@@ -25,7 +26,7 @@ export default function FeaturedCollections() {
           <Link href={`/collections/${collection.slug}`} className="group block h-full" onClick={playShutterSound}>
             <div className="relative h-full overflow-hidden bg-black rounded-lg shadow-md">
               {/* Image container with overlay */}
-              <div className="relative h-80 w-full overflow-hidden">
+              <FloralFrame className="relative h-80 w-full rounded-none">
                 <Image
                   src={collection.coverImage || "/placeholder.svg?height=600&width=800"}
                   alt={collection.title}
@@ -33,7 +34,7 @@ export default function FeaturedCollections() {
                   className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:opacity-80"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
-              </div>
+              </FloralFrame>
 
               {/* Content positioned at the bottom */}
               <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-0 group-hover:translate-y-0 transition-transform duration-300">

@@ -3,7 +3,8 @@ import type { Collection, Photo } from "./types"
 // Collection format mapping
 const collectionFormats: Record<string, string> = {
   'bali': 'jpeg',
-  'morocco': 'webp',
+  'morocco': 'jpg',
+  'taishan': 'jpg',
   'tokyo': 'jpg',
   'new-zealand': 'jpg',
   'iceland': 'jpg',
@@ -14,6 +15,7 @@ const collectionFormats: Record<string, string> = {
 const collectionFolders: Record<string, string> = {
   'bali': 'Bali',
   'morocco': 'Morocco',
+  'taishan': 'Taishan',
   'tokyo': 'Tokyo',
   'new-zealand': 'new zealand',
   'iceland': 'Iceland',
@@ -28,7 +30,11 @@ const collectionImages: Record<string, { count: number; formats: string[] }> = {
   },
   'morocco': { 
     count: 21,
-    formats: ['webp']
+    formats: ['jpg']
+  },
+  'taishan': { 
+    count: 2,
+    formats: ['jpg']
   },
   'tokyo': { 
     count: 20,
@@ -67,8 +73,8 @@ const aspectRatios = [
   { width: 1200, height: 1800 }, // 2:3 (portrait)
 ] as const
 
-// Function to get images for a collection
-function getCollectionImages(collectionSlug: string): Photo[] {
+// Function to get images for a collection (optional featured indexes are marked as featured)
+function getCollectionImages(collectionSlug: string, featuredIndexes: number[] = []): Photo[] {
   // Get the proper folder name from our mapping instead of generating it
   const folderName = collectionFolders[collectionSlug]
   if (!folderName) return []
@@ -89,6 +95,7 @@ function getCollectionImages(collectionSlug: string): Photo[] {
       height: dimensions.height,
       alt: `${collectionSlug} image ${index}`,
       metadata: defaultMetadata,
+      featured: featuredIndexes.includes(index),
     }
   })
 }
@@ -103,74 +110,86 @@ function getCoverImagePath(folderName: string): string {
 // Collections data
 const collections: Collection[] = [
   {
+    id: "7",
+    slug: "taishan",
+    title: "泰山·五岳之首",
+    description: "泰山日出云海与玉皇顶风光",
+    fullDescription:
+      "五岳之首的泰山，以\"会当凌绝顶，一览众山小\"的雄浑气魄闻名于世。这组精选照片记录了泰山最动人的两个瞬间：十八盘天阶尽头南天门迎来金色日出、云海翻腾的玉皇顶晚霞。登泰山而小天下，此中意境尽在画中。",
+    coverImage: getCoverImagePath("Taishan"),
+    tags: ["山岳", "日出", "云海"],
+    featured: true,
+    photos: getCollectionImages("taishan"),
+  },
+  {
     id: "1",
     slug: "new-zealand",
-    title: "New Zealand Landscapes",
-    description: "Breathtaking landscapes from across New Zealand",
+    title: "天子山·云海峰林",
+    description: "天子山日出时分的云海与石英砂岩峰林",
     fullDescription:
-      "New Zealand offers some of the most diverse and dramatic landscapes in the world. From the snow-capped Southern Alps to the pristine beaches of the Coromandel Peninsula, this collection captures the raw beauty and majesty of Aotearoa.",
+      "天子山是张家界峰林景观的精华所在。清晨时分，云海在千姿百态的石柱峰林间翻涌流淌，金色晨光洒落在层峦叠嶂之上，宛如一幅流动的水墨长卷。这一组照片记录了张家界最壮丽的日出时刻。",
     coverImage: getCoverImagePath("new zealand"),
-    tags: ["Nature", "Landscape", "Mountains"],
+    tags: ["自然", "风光", "峰林"],
     featured: true,
-    photos: getCollectionImages("new-zealand"),
+    photos: getCollectionImages("new-zealand", [0, 1]),
   },
   {
     id: "2",
     slug: "tokyo",
-    title: "Japan: Urban & Traditional",
-    description: "The contrast between modern and traditional Japan",
+    title: "天门山·天门洞",
+    description: "天门山的天然洞穴与天梯奇观",
     fullDescription:
-      "Japan presents a fascinating juxtaposition of ultramodern urban environments and serene traditional settings. This collection explores the visual dialogue between Tokyo's neon-lit streets and the tranquil temples of Kyoto, capturing Japan's unique cultural identity.",
+      "天门山古称嵩梁山，其海拔千米绝壁之上豁然洞开一扇巨大天门，999 级天梯蜿蜒而上直通洞底。这组照片呈现了天门洞的雄奇、玻璃栈道的惊险与山间云雾的变幻，展示了大自然鬼斧神工与人文工程的完美结合。",
     coverImage: getCoverImagePath("Tokyo"),
-    tags: ["Urban", "Culture", "Architecture"],
+    tags: ["山岳", "奇观", "建筑"],
     featured: true,
     photos: getCollectionImages("tokyo"),
   },
   {
     id: "3",
     slug: "bali",
-    title: "Bali: Island of the Gods",
-    description: "Tropical paradise and cultural heritage of Bali",
+    title: "金鞭溪·峡谷森林",
+    description: "金鞭溪的清溪、密林与峡谷风光",
     fullDescription:
-      "Known as the Island of the Gods, Bali captivates with its dramatic landscapes, vibrant cultural heritage, and spiritual atmosphere. This collection documents the island's terraced rice fields, ancient temples, pristine beaches, and the warmth of Balinese people.",
+      "金鞭溪被誉为\"世界最美峡谷\"之一，溪水清澈见底，穿行于峰林幽谷之间。两岸古木参天、绿意盎然，行走其间如入画廊。这组照片记录了溪流、森林与远处石柱峰林交织的原始野趣。",
     coverImage: getCoverImagePath("Bali"),
-    tags: ["Tropical", "Culture", "Nature"],
+    tags: ["溪流", "森林", "自然"],
     featured: true,
     photos: getCollectionImages("bali"),
   },
   {
     id: "4",
     slug: "iceland",
-    title: "Iceland: Land of Fire and Ice",
-    description: "Dramatic landscapes of Iceland",
+    title: "武陵源·雪雾冬韵",
+    description: "雪后峰林、雾凇冰挂的冬日奇景",
     fullDescription:
-      "Iceland's otherworldly landscapes showcase nature's raw power and beauty. This collection captures the country's dramatic contrasts: steaming geothermal areas alongside massive glaciers, thundering waterfalls cutting through black lava fields, and the ethereal Northern Lights dancing above it all.",
+      "冬季的武陵源自有一番静谧之美。瑞雪过后，石英砂岩石柱披上银装，雾凇冰挂点缀枝头，云雾在雪峰之间缓缓流动。这组照片捕捉了张家界少有人见的冰雪面容，清冷而壮美。",
     coverImage: getCoverImagePath("Iceland"),
-    tags: ["Nature", "Landscape", "Winter"],
+    tags: ["自然", "风光", "冬雪"],
     featured: false,
     photos: getCollectionImages("iceland"),
   },
   {
     id: "5",
     slug: "morocco",
-    title: "Colors of Morocco",
-    description: "Vibrant markets, architecture, and desert landscapes",
+    title: "黄石寨·日落晚霞",
+    description: "黄石寨日落时分的峰林剪影与晚霞",
     fullDescription:
-      "Morocco is a feast for the senses, with its vibrant colors, intricate patterns, and diverse landscapes. This collection explores the bustling medinas, ancient kasbahs, vast Sahara dunes, and the rich cultural tapestry that makes Morocco so visually captivating.",
+      "\"不上黄石寨，枉到张家界。\"黄石寨观景台是俯瞰峰林全景的绝佳位置。日落时分，橙红色晚霞染透天际，层峦叠嶂化作剪影，云海在山间沉浮。这组照片展现了张家界一天中最辉煌的时刻。",
     coverImage: getCoverImagePath("Morocco"),
-    tags: ["Culture", "Desert", "Architecture"],
+    tags: ["风光", "日落", "峰林"],
     featured: false,
     photos: getCollectionImages("morocco"),
   },
   {
     id: "6",
     slug: "urban-portraits",
-    title: "Urban Portraits",
-    description: "Street photography and urban life around the world",
+    title: "宝峰湖·高峡平湖",
+    description: "宝峰湖的碧水青山与湖光倒影",
     fullDescription:
-      "This collection focuses on the human element within urban environments. Through candid street photography and environmental portraits, it captures the diversity, energy, and stories of city dwellers across different cultures and metropolises around the world.",
+      "宝峰湖是镶嵌在张家界峰林间的一汪碧水，湖面如镜，倒映着青翠峰峦与悠悠白云。泛舟湖上，山移水转，人在画中。这组照片以竖构图呈现了高峡平湖的灵秀与宁静。",
     coverImage: getCoverImagePath("Urban Portraits"),
-    tags: ["Urban", "People", "Street"],
+    tags: ["湖泊", "风光", "倒影"],
     featured: false,
     photos: getCollectionImages("urban-portraits"),
   },

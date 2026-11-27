@@ -11,7 +11,7 @@ import { ArrowRight } from "lucide-react"
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flowy-page">
       {/* Spacer for header
       <div className="header-height"></div> */}
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
       <section className="relative h-[50vh] w-full">
         <Image
           src="/new zealand/new-zealand-17.jpg?height=800&width=1920"
-          alt="Contact X100"
+          alt="联系 X100"
           fill
           priority
           className="object-cover"
@@ -31,8 +31,8 @@ export default function ContactPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-5xl text-white mb-4">Contact</h1>
-          <p className="text-white/90 text-lg max-w-2xl">Part of your vision</p>
+          <h1 className="text-4xl md:text-5xl text-white mb-4">联系我们</h1>
+          <p className="text-white/90 text-lg max-w-2xl">成就你的愿景</p>
         </motion.div>
       </section>
 
@@ -44,9 +44,9 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl mb-6">Get in Touch</h1>
+            <h1 className="text-4xl md:text-5xl mb-6">联系我</h1>
             <p className="text-primary/60 mb-8 max-w-md">
-              I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
+              我始终乐于探讨新项目、创意想法，或参与成就你的愿景的机会。
             </p>
 
             <motion.div
@@ -67,13 +67,13 @@ export default function ContactPage() {
               {[
                 {
                   icon: <Mail className="text-primary mt-1" size={20} />,
-                  title: "Email",
+                  title: "邮箱",
                   content: "contact@x100.com",
                 },
                 {
                   icon: <MapPin className="text-primary mt-1" size={20} />,
-                  title: "Location",
-                  content: "31.9514° S, 115.8617° E",
+                  title: "位置",
+                  content: "南纬 31.9514°，东经 115.8617°",
                 },
               ].map((item) => (
                 <motion.div
@@ -98,7 +98,7 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
-              <h3 className="text-xl mb-4">Keep Up To Date</h3>
+              <h3 className="text-xl mb-4">关注我</h3>
               <div className="flex flex-wrap gap-1">
                 {[
                   { icon: <Instagram size={26} />, label: "Instagram", href: "https://github.com/lilxyzz" },
@@ -131,7 +131,7 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h2 className="text-2xl mb-6">Send a Message</h2>
+            <h2 className="text-2xl mb-6">留言给我</h2>
             <ContactForm />
           </motion.div>
         </div>
@@ -147,30 +147,30 @@ export default function ContactPage() {
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
           >
-            Frequently Asked Questions
+            常见问题
           </motion.h2>
 
           <div className="space-y-8">
             {[
               {
-                question: "Do you offer prints of your photographs?",
+                question: "你的照片提供冲印收藏吗？",
                 answer:
-                  "Yes, most of my photographs are available as fine art prints. You can inquire about specific images through the contact form.",
+                  "是的，我的大部分照片都可作为艺术微喷作品收藏。你可以通过留言表单咨询具体作品。",
               },
               {
-                question: "Are you available for commercial photography?",
+                question: "可以接商业摄影项目吗？",
                 answer:
-                  "Absolutely. I work with brands and publications on commercial projects. Please reach out with details about your project for a custom quote.",
+                  "当然可以。我与品牌和刊物合作商业项目。欢迎详细说明你的项目，我会提供定制报价。",
               },
               {
-                question: "Do you offer photography workshops?",
+                question: "你开设摄影工作坊吗？",
                 answer:
-                  "Yes, I regularly host workshops both in-person and online. Join my newsletter to be notified when new workshop dates are announced.",
+                  "有的，我会定期举办线上和线下的工作坊。订阅我的动态，就能第一时间获知新的工作坊日期。",
               },
               {
-                question: "Can I license your photos for my website/publication?",
+                question: "我可以授权使用你的照片吗？",
                 answer:
-                  "Yes, licensing options are available for both digital and print use. Please contact me with details about your intended use for licensing information.",
+                  "可以，数字和印刷用途都有授权方案。请联系我并说明使用方式，我会提供授权详情。",
               },
             ].map((item, index) => (
               <motion.div
@@ -198,9 +198,9 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl mb-4">Featured Collections</h2>
+            <h2 className="text-3xl md:text-4xl mb-4">精选系列</h2>
             <p className="text-primary max-w-2xl mx-auto">
-              Explore some of my most popular photography collections from around the world
+              探索我来自世界各地最受欢迎的摄影系列
             </p>
           </motion.div>
           <FeaturedCollections />
@@ -212,7 +212,7 @@ export default function ContactPage() {
             viewport={{ once: true }}
           >
             <AnimatedButton href="/showcase" variant="primary" icon={<ArrowRight size={18} />}>
-              View All Collections
+              查看全部系列
             </AnimatedButton>
           </motion.div>
         </div>

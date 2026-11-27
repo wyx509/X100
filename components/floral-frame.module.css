@@ -1,0 +1,84 @@
+/* 白色花纹边框：多层白色描边 + 四角装饰，套在封面图外层 */
+
+.frame {
+  position: relative;
+  /* 白色双描边：靠一条白边 + 内侧细白线形成花纹层次 */
+  border: 3px solid #fff;
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -7px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+/* 四角花纹装饰（白色卷角） */
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 5;
+  border-color: #fff;
+  border-style: solid;
+}
+.frame::before {
+  top: 5px;
+  left: 5px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 10px;
+}
+.frame::after {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 10px;
+}
+
+/* 另外两角用内层元素实现 */
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 5;
+  border-color: #fff;
+  border-style: solid;
+}
+.cornerTR {
+  top: 5px;
+  right: 5px;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 10px;
+}
+.cornerBL {
+  bottom: 5px;
+  left: 5px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 10px;
+}
+
+/* 顶部/底部居中小花纹 */
+.ornament {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.ornamentTop {
+  top: 4px;
+}
+.ornamentBottom {
+  bottom: 4px;
+}

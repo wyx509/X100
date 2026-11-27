@@ -108,7 +108,7 @@ export default function CollectionGrid() {
                       {group[0].description}
                     </p>
                     <div className="inline-flex items-center gap-2 text-white border-b border-white/30 pb-1 group-hover:border-white transition-colors">
-                      <span>Explore Collection</span>
+                      <span>探索系列</span>
                       <ArrowRight
                         size={16}
                         className="transform translate-x-0 transition-transform duration-300 group-hover:translate-x-2"

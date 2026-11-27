@@ -1,0 +1,90 @@
+/* From Uiverse.io by kennyotsu — adapted as a scoped CSS Module, transparent & compact */
+
+.card {
+  /* 透明背景，不遮挡后面的照片 */
+  --bg-color: transparent;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  display: inline-block;
+}
+
+.loader {
+  color: rgb(124, 124, 124);
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+  height: 26px;
+  padding: 4px 8px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-radius: 6px;
+}
+
+.words {
+  overflow: hidden;
+  position: relative;
+  /* 上下淡出用 mask 实现，透明背景下也能柔和过渡，不挡背景 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 28%,
+    #000 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 28%,
+    #000 72%,
+    transparent 100%
+  );
+}
+
+.word {
+  display: block;
+  height: 100%;
+  padding-left: 6px;
+  color: #956afa;
+  /* 轻微描边提升在照片上的可读性 */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  animation: spinWords 6s infinite;
+}
+
+@keyframes spinWords {
+  10% {
+    -webkit-transform: translateY(-102%);
+    transform: translateY(-102%);
+  }
+  25% {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%);
+  }
+  35% {
+    -webkit-transform: translateY(-202%);
+    transform: translateY(-202%);
+  }
+  50% {
+    -webkit-transform: translateY(-200%);
+    transform: translateY(-200%);
+  }
+  60% {
+    -webkit-transform: translateY(-302%);
+    transform: translateY(-302%);
+  }
+  75% {
+    -webkit-transform: translateY(-300%);
+    transform: translateY(-300%);
+  }
+  85% {
+    -webkit-transform: translateY(-402%);
+    transform: translateY(-402%);
+  }
+  100% {
+    -webkit-transform: translateY(-400%);
+    transform: translateY(-400%);
+  }
+}

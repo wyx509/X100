@@ -12,6 +12,8 @@ export interface Photo {
   height: number
   /** Alt text for accessibility */
   alt: string
+  /** Whether the photo is featured in the gallery */
+  featured?: boolean
   /** Technical metadata about the photo */
   metadata: PhotoMetadata
 }

@@ -20,7 +20,7 @@ export function ContactForm({ className }: ContactFormProps) {
   if (state.succeeded) {
     return (
       <div className="rounded-md bg-green-50 p-4 text-sm text-green-700">
-        Thank you for your message! We will get back to you soon.
+        感谢你的留言！我们会尽快回复你。
       </div>
     )
   }
@@ -36,7 +36,7 @@ export function ContactForm({ className }: ContactFormProps) {
       )}
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-primary">
-          Name
+          你的名字
         </label>
         <input
           type="text"
@@ -48,7 +48,7 @@ export function ContactForm({ className }: ContactFormProps) {
       </div>
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-primary">
-          Email
+          电子邮箱
         </label>
         <input
           type="email"
@@ -65,7 +65,7 @@ export function ContactForm({ className }: ContactFormProps) {
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-primary">
-          Message
+          留言内容
         </label>
         <textarea
           id="message"
@@ -89,7 +89,7 @@ export function ContactForm({ className }: ContactFormProps) {
             state.submitting && 'cursor-not-allowed opacity-50'
           )}
         >
-          {state.submitting ? 'Sending...' : 'Send Message'}
+          {state.submitting ? '发送中…' : '发送消息'}
         </button>
       </div>
     </form>

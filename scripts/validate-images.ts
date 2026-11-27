@@ -9,7 +9,11 @@ const collectionImages: Record<string, { count: number; formats: string[] }> = {
   },
   'morocco': { 
     count: 21,  // Updated count based on actual files
-    formats: ['webp']
+    formats: ['jpg']
+  },
+  'taishan': { 
+    count: 2,
+    formats: ['jpg']
   },
   'tokyo': { 
     count: 20,  // Updated count based on actual files
@@ -32,7 +36,8 @@ const collectionImages: Record<string, { count: number; formats: string[] }> = {
 // Collection format mapping for cover images
 const collectionFormats: Record<string, string> = {
   'bali': 'jpeg',
-  'morocco': 'webp',
+  'morocco': 'jpg',
+  'taishan': 'jpg',
   'tokyo': 'jpg',
   'new-zealand': 'jpg',
   'iceland': 'jpg',
@@ -43,6 +48,7 @@ const collectionFormats: Record<string, string> = {
 const collectionFolders: Record<string, string> = {
   'bali': 'Bali',
   'morocco': 'Morocco',
+  'taishan': 'Taishan',
   'tokyo': 'Tokyo',
   'new-zealand': 'new zealand',
   'iceland': 'Iceland',

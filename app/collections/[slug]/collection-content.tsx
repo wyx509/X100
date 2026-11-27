@@ -20,11 +20,11 @@ export function CollectionContent({ collection }: Props) {
   }, [collection])
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flowy-page">
       {/* Hero Section */}
       <section className="relative h-[50vh] w-full">
         <Image
-          src={collection.coverImage || "/Morocco/morocco-8.webp?height=800&width=1920"}
+          src={collection.coverImage || "/Morocco/morocco-8.jpg?height=800&width=1920"}
           alt={collection.title}
           fill
           priority
@@ -72,9 +72,9 @@ export function CollectionContent({ collection }: Props) {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl mb-4">Featured Collections</h2>
+            <h2 className="text-3xl md:text-4xl mb-4">精选系列</h2>
             <p className="text-primary max-w-2xl mx-auto">
-              Explore some of my most popular photography collections from around the world
+              探索我来自世界各地最受欢迎的摄影系列
             </p>
           </motion.div>
           <FeaturedCollections />
@@ -86,7 +86,7 @@ export function CollectionContent({ collection }: Props) {
             viewport={{ once: true }}
           >
             <AnimatedButton href="/showcase" variant="primary" icon={<ArrowRight size={18} />}>
-              View All Collections
+              查看全部系列
             </AnimatedButton>
           </motion.div>
         </div>

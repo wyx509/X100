@@ -68,7 +68,7 @@ const cards = [
     id: 1,
     content: <SkeletonOne />,
     className: "md:col-span-2",
-    thumbnail: "/Tokyo/tokyo-22.webp",
+    thumbnail: "/Tokyo/tokyo-5.jpg",
   },
   {
     id: 2,
