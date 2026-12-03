@@ -6,6 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import SoundEffects from "@/components/sound-effects"
 import SafariThemeColor from "@/components/safari-theme-color"
+import { AnalyticsProvider } from "@/components/posthog-provider"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,13 +35,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" className={`${inter.variable} ${zhiMangXing.variable}`} suppressHydrationWarning>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SafariThemeColor />
-          <SoundEffects />
-          <Header />
-          <main>{children}</main>
-          <Footer />
-        </ThemeProvider>
+        <AnalyticsProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <SafariThemeColor />
+            <SoundEffects />
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </ThemeProvider>
+        </AnalyticsProvider>
       </body>
     </html>
   )
